@@ -229,6 +229,9 @@ footer a{color:var(--ink)}
 .igbar{margin-bottom:28px}
 .mason,.mason.photo,.mason.posts,.mason.five{columns:5 180px;column-gap:12px}
 .mason.two{columns:3 260px;column-gap:12px}
+.mason.carousel{columns:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:12px;overflow:hidden}
+.mason.carousel button{margin:0!important;border-radius:0!important}
+@media(max-width:700px){.mason.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.mason.carousel button{flex:0 0 75%;scroll-snap-align:start}}
 .mason.wide{columns:2 340px;column-gap:12px}
 .mason.feat{columns:5 180px}
 .mason.feat button{width:100%}
@@ -299,6 +302,7 @@ const S=[
  {id:'social',t:'Social media graphics',k:'Work',cover:'snow-post-3.jpg',groups:[
    {h:'Snowball Agency',n:'YouTube growth agency · carousel posts 1080×1350 and pitch deck',cls:'five',items:[['snow-post-1.jpg','Bryan Johnson: from $800M exit to the $1 trillion health industry'],['snow-post-2.jpg','Health Tech Revolution'],['snow-post-3.jpg','Content-First Movement'],['snow-post-4.jpg','The most successful organizations are content-first'],['snow-post-5.jpg','Transform your business with YouTube']]},
    {h:'Snowball pitch deck',n:'Presentation slides · 16:9',cls:'two',items:[['snow-slide-1.jpg','Deck cover'],['snow-slide-2.jpg','Current state and goals'],['snow-slide-3.jpg','Why AI training'],['snow-slide-4.jpg','Strict recruitment process'],['snow-slide-5.jpg','What we did: case study'],['snow-slide-6.jpg','Thank you slide']]},
+   {h:'Winsford · Festival Nacional',n:'Seamless 5-slide carousel · 1080×1440',cls:'carousel',items:[['winsford-1.jpg','Festival Nacional: a morning celebrating culture, art and talent'],['winsford-2.jpg','Regional dances from the five regions of Brazil'],['winsford-3.jpg','Special performances: viola caipira and Jazz Junino'],['winsford-4.jpg','Family area, themed stalls and food'],['winsford-5.jpg','Tickets: early bird and on the day']]},
    {h:'Envision Education',n:'Open house campaign · 1080×1350',cls:'feat',items:[['social-envision.jpg','Open house post for Envision Education']]}]},
  {id:'print',t:'Print',k:'Work',cover:'print-01.jpg',groups:[
    {h:'Envision Education trifold brochure',n:'Open house brochure · letter, tri-fold',cls:'wide',items:[['brochure-mockup-inside.jpg','Trifold brochure mockup, inside spread'],['brochure-mockup-cover.jpg','Trifold brochure mockup, cover'],['brochure-mockup-flat.jpg','Outside and inside spreads'],['brochure-outside.jpg','Outside spread, flat'],['brochure-inside.jpg','Inside spread, flat']]},
