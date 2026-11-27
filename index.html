@@ -9,7 +9,7 @@
 <link rel="icon" href="img/am-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Raleway:wght@400;500;600&family=Archivo:wght@800;900&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Raleway:wght@400;500;600&family=Archivo:wght@800;900&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a designer's showreel, Swiss and confident
    IDEA a dictionary-entry poster on grey stock, then a turning fan of section cards like a printed card deck
@@ -55,8 +55,8 @@ nav ul a:hover{color:var(--red)}
 .foot{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .foot small{display:block;font:600 12px/1.3 'Inter Tight',Inter,sans-serif;margin-bottom:4px}
 .foot .sw{font-size:clamp(16px,1.9vw,22px);letter-spacing:-.035em}
-.stage{position:relative;z-index:2;height:var(--sh);margin:clamp(18px,3vw,30px) calc(-1*max(5vw,16px)) 0;overflow:hidden;--cw:184px;--ch:258px;--r:600px;--sh:500px;touch-action:pan-y}
-.wheel{position:absolute;left:50%;top:calc(var(--r) + var(--ch)/2 + 26px);width:0;height:0}
+.stage{position:relative;z-index:2;height:var(--sh);margin:clamp(18px,3vw,30px) calc(-1*max(5vw,16px)) 0;overflow:hidden;--cw:184px;--ch:258px;--r:600px;--sh:544px;touch-action:pan-y}
+.wheel{position:absolute;left:50%;top:calc(var(--r) + var(--ch)/2 + 70px);width:0;height:0}
 .card{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:18px;overflow:hidden;cursor:pointer;transform:rotate(var(--a)) translateY(calc(-1*var(--r)));box-shadow:0 18px 34px -20px rgba(0,0,0,.6);transition:transform .35s ease;display:flex;flex-direction:column;justify-content:flex-end;background:#0e0e0e;color:#fff}
 .card:hover,.card:focus-visible{transform:rotate(var(--a)) translateY(calc(-1*var(--r) - 22px))}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
@@ -76,7 +76,7 @@ nav ul a:hover{color:var(--red)}
 .ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:18px}
 .ctrl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ctrl span{font:600 13px 'Inter Tight',Inter,sans-serif;padding:0 8px;white-space:nowrap}
-@media(max-width:700px){.stage{--cw:124px;--ch:174px;--r:360px;--sh:360px}.card .lab b{font-size:13px}.card.t .big{font-size:21px}}
+@media(max-width:700px){.stage{--cw:124px;--ch:174px;--r:360px;--sh:400px}.card .lab b{font-size:13px}.card.t .big{font-size:21px}}
 .index{padding:clamp(36px,5vw,72px) max(5vw,16px);border-top:1px solid var(--line)}
 .index ol{list-style:none;margin:0 auto;padding:0;max-width:1240px;border-top:2px solid var(--ink)}
 .index li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -259,6 +259,15 @@ footer a{color:var(--ink)}
 .jflow figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;font-size:12px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .25s ease;pointer-events:none}
 .jflow button:hover figcaption,.jflow button:focus-visible figcaption{opacity:1}
 @media(hover:none){.jflow figcaption{display:none}}
+
+.ctile.j{background:#4C0D18}.ctile.j h4{font-family:Cinzel,serif;letter-spacing:.06em;font-weight:600}.ctile.j p{color:#EFEDBD}.ctile.j .go{background:linear-gradient(90deg,#b8893a,#f3d98b,#b8893a);color:#2a0a10}.ctile.j img{object-position:50% 50%}
+.jw{font:600 clamp(34px,4.2vw,60px)/1.05 Cinzel,serif;letter-spacing:.04em;background:linear-gradient(90deg,#a97a2d,#f5dc92 45%,#a97a2d);-webkit-background-clip:text;background-clip:text;color:transparent}.jw.big{font-size:clamp(48px,7vw,104px)}
+.jl{font:500 13px/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#EFEDBD;margin-top:14px}
+.jc .jwine{background:#4C0D18;color:#EFEDBD}.jc .jbeige{background:#EFEDBD;color:#3a0a12}.jc .jbrown{background:#582E22;color:#EFEDBD}
+.jc .k{color:#b8893a}.jc .jwine .k,.jc .jbrown .k{color:#e6c47a}.jc h3,.jc .pal b{font-family:Cinzel,serif;letter-spacing:.02em}
+.jc .intro dt{color:#c9a46a}.jc .jbeige .intro dt{color:#7a4a3a}
+.jc .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.jc .steps div{border:1px solid rgba(58,10,18,.25);border-radius:12px;padding:18px}.jc .steps b{display:block;font-family:Cinzel,serif;font-size:18px;margin-bottom:6px}
+@media(max-width:700px){.jc .steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hero::before,.blink{animation:none}.word .ch{animation:none;transform:none;opacity:1}html{scroll-behavior:auto}.glass,.gin,.card,.mason img{transition:none}}
 </style>
 </head>
@@ -273,7 +282,6 @@ footer a{color:var(--ink)}
     <div class="top sw"><i class="dash" aria-hidden="true"></i><span>multidisciplinary visual designer</span></div>
     <div class="metarow"><span>@amndmrs</span><span><b id="hh">10</b><b class="blink">:</b><b id="mm">00</b></span><span id="date">2026</span></div>
     <div class="entry">
-      <div class="ed sw">portfolio 2026</div>
       <div class="the sw">the</div>
       <h1 class="word sw" id="word" aria-label="Amanda Morais portfolio"></h1>
       <div class="pos sw">noun</div>
@@ -317,7 +325,7 @@ const S=[
  {id:'key-visual',t:'Key Visual',k:'Work',cover:'new-cover.jpg',groups:[
    {h:'Black Friday GT on TV',n:'Campaign aired on TV Serra Dourada · Jornal do Meio-Dia',cls:'tv',items:[['tv-black-gt.mp4','Black GT Autopeças on TV Serra Dourada']]},
    {h:'GT Autopeças key visuals',n:'Campaigns 2026 · 1920×1080',cls:'wide',items:[['new-01.jpg','Black Friday key visual, GT Autopeças'],['new-02.jpg','Key visual “Peças para qualquer veículo”, GT Autopeças'],['new-03.jpg','Campaign “Eu compro na GT Autopeças”'],['kv-ferias.jpg','Holiday key visual: “É na GT, uai.”'],['kv-entrega-rapida.jpg','Fast delivery key visual: “Eu escolho a GT”'],['kv-nova-loja-anapolis.jpg','New store in Anápolis key visual'],['kv-copa.jpg','World Cup key visual'],['kv-jeito-gt.jpg','Key visual “O jeito GT de atender”']]}]},
- {id:'branding',t:'Branding',k:'Logos and mockups',cover:'uaha-card.jpg',cases:['uaha','engrenagem','huayi'],groups:[]},
+ {id:'branding',t:'Branding',k:'Logos and mockups',cover:'uaha-card.jpg',cases:['josefirmino','uaha','engrenagem','huayi'],groups:[]},
  {id:'social',t:'Social media graphics',k:'Work',cover:'snow-post-3.jpg',groups:[
    {h:'Snowball Agency',n:'YouTube growth agency · carousel posts 1080×1350 and pitch deck',cls:'five',items:[['snow-post-1.jpg','Bryan Johnson: from $800M exit to the $1 trillion health industry'],['snow-post-2.jpg','Health Tech Revolution'],['snow-post-3.jpg','Content-First Movement'],['snow-post-4.jpg','The most successful organizations are content-first'],['snow-post-5.jpg','Transform your business with YouTube']]},
    {h:'Snowball pitch deck',n:'Presentation slides · 16:9',cls:'two',items:[['snow-slide-1.jpg','Deck cover'],['snow-slide-2.jpg','Current state and goals'],['snow-slide-3.jpg','Why AI training'],['snow-slide-4.jpg','Strict recruitment process'],['snow-slide-5.jpg','What we did: case study'],['snow-slide-6.jpg','Thank you slide']]},
@@ -436,6 +444,29 @@ html:()=>`<div class="case ec">
 <div class="cgrid"><img src="img/new-06.jpg" alt="T-shirt front with event logo" loading="lazy"><img src="img/new-05.jpg" alt="T-shirt back: Cada peça move o todo" loading="lazy"></div>
 <img src="img/new-07.jpg" alt="Notebook cover mockup" loading="lazy">
 <div class="credit"><span>Event identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
+</div>`};
+
+const JP=[['Burgundy','4C0D18','76 13 24','#EFEDBD'],['Dark brown','582E22','88 46 34','#EFEDBD'],['Light beige','EFEDBD','239 237 189','#3a0a12'],['Silver grey','B8BAB9','184 186 185','#3a0a12'],['Blush','E6B098','230 176 152','#3a0a12']];
+CASES.josefirmino={t:'José Firmino',k:'Branding · Law firm identity 2026',
+tile:()=>`<button class="ctile j" type="button" data-case="josefirmino" aria-label="Open the José Firmino law firm identity case"><img src="img/jf-8.jpg" alt=""><span class="ci"><span><span class="jw">JF</span><h4>JOSÉ FIRMINO</h4><p>Visual identity · monogram, palette, typography, graphic elements and mockups · 2026</p></span><span class="go">View case →</span></span></button>`,
+html:()=>`<div class="case jc">
+<img src="img/jf-8.jpg" alt="José Firmino Advogado logo in gold on burgundy">
+<div class="mod jwine intro"><div><div class="jw big">José Firmino</div><div class="jl">Advogado</div></div><div><p>Visual identity for the lawyer José Firmino. The mark joins his initials and the scales of justice into one gold monogram, built to convey authority, balance and tradition with a refined, modern finish.</p><dl><dt>Client</dt><dd>José Firmino Advogado</dd><dt>Year</dt><dd>2026</dd><dt>Scope</dt><dd>Monogram, logo, colour palette, typography, gradients, graphic elements, applications</dd><dt>Design</dt><dd>Amanda Morais</dd></dl></div></div>
+<div class="mod jbeige"><p class="k">01 · Brand construction</p><h3>Scales, initials and the judge's gavel.</h3><p>Three symbols of law form the monogram. The “J” is slightly larger than the “F”: it puts the first name forward and stresses the word <i>Justiça</i>. The scales are fused to the letters, with the “J” as the central axis, so justice is literally what holds the practice up.</p>
+<div class="steps"><div><b>Scales of justice</b>Balance and fairness</div><div><b>JF initials</b>The lawyer's name</div><div><b>Gavel base</b>Authority and decision</div></div></div>
+<img src="img/jf-7.jpg" alt="Brand construction: scales + JF initials + gavel base" loading="lazy">
+<img src="img/jf-10.jpg" alt="Final mark with rationale" loading="lazy">
+<img src="img/jf-11.jpg" alt="Logo versions on burgundy, beige, brown and white" loading="lazy">
+<div class="mod jwine"><p class="k">02 · Colour palette</p><h3>Burgundy for authority, gold for prestige.</h3><p>Burgundy leads with classic elegance and seriousness. Light beige brings lightness and tradition, and dark brown adds stability and trust, the pillars of legal practice. Gold in a metallic gradient finishes the mark.</p>
+<div class="pal" style="grid-template-columns:repeat(5,minmax(0,1fr))">${JP.map(([n,h,rgb,ink])=>`<div style="background:#${h};color:${ink}"><b>${n}</b><span>HEX ${h}<small>RGB ${rgb}</small></span></div>`).join('')}</div></div>
+<img src="img/jf-3.jpg" alt="Typography: Felix Titling and Carbona Variable" loading="lazy">
+<div class="mod jbeige"><p class="k">03 · Gradients and graphic elements</p><h3>Thin lines, classic frames, rounded blocks.</h3><p>A gold main gradient and supporting gradients from the palette, always light to medium, work as soft overlays on photos. Thin lines bring order, classic frames recall the tradition of law, and rounded and curved shapes add modernity and flexibility.</p></div>
+<div class="cgrid"><img src="img/jf-5.jpg" alt="Gold and palette gradients" loading="lazy"><img src="img/jf-6.jpg" alt="Supporting graphic elements" loading="lazy"></div>
+<div class="mod jbrown"><p class="k">04 · Mockups</p><h3>Stationery, signage and everyday pieces.</h3></div>
+<img src="img/jf-15.jpg" alt="Gold embossed JF monogram" loading="lazy">
+<div class="cgrid"><img src="img/jf-13.jpg" alt="Debossed logo on black card" loading="lazy"><img src="img/jf-14.jpg" alt="Burgundy business card on stone" loading="lazy"></div>
+<div class="cgrid"><img src="img/jf-16.jpg" alt="Burgundy mug with gold logo" loading="lazy"><img src="img/jf-17.jpg" alt="Reception wall signage" loading="lazy"></div>
+<div class="credit"><span>Visual identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
 </div>`};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=s=>s.groups?s.groups.reduce((a,g)=>a+g.items.length,0):0;
