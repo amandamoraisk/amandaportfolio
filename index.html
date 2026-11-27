@@ -242,6 +242,8 @@ footer a{color:var(--ink)}
 @media(max-width:700px){.mason,.mason.photo,.mason.posts,.mason.five,.mason.two,.mason.feat{columns:2;column-gap:8px}.mason button{margin-bottom:8px!important}}
 
 .ghead .k{display:none}
+.case .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.case .mgrid img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px}
+@media(max-width:800px){.case .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sessgap{height:44px}
 .mason.tv{margin-bottom:14px}
 @media(max-width:700px){.sessgap{height:26px}}
@@ -470,8 +472,7 @@ html:()=>`<div class="case ec">
 <div class="mod ewh"><p class="k">02 · Colour palette</p><h3>Night navy, engine blue, a spark of yellow.</h3><p>Deep blues give the event the weight of the automotive world; yellow marks movement and the call to action.</p>
 <div class="pal" style="grid-template-columns:repeat(5,minmax(0,1fr))">${EP.map(([n,h,rgb,ink])=>`<div style="background:#${h};color:${ink}"><b class="ef">${n}</b><span>HEX ${h}<small>RGB ${rgb}</small></span></div>`).join('')}</div></div>
 <div class="mod enav"><p class="k">03 · Graphic language</p><h3>Arcs in motion.</h3><p>Concentric arcs cut from the gear wrap around T-shirts and covers, always ending in one yellow stroke.</p></div>
-<div class="cgrid"><img src="img/new-06.jpg" alt="T-shirt front with event logo" loading="lazy"><img src="img/new-05.jpg" alt="T-shirt back: Cada peça move o todo" loading="lazy"></div>
-<img src="img/new-07.jpg" alt="Notebook cover mockup" loading="lazy">
+<div class="mgrid"><img src="img/new-06.jpg" alt="T-shirt front with event logo" loading="lazy"><img src="img/new-05.jpg" alt="T-shirt back: Cada peça move o todo" loading="lazy"><img src="img/eng-back-detail.jpg" alt="Back detail: GT logo and Cada peça move o todo" loading="lazy"><img src="img/new-07.jpg" alt="Notebook cover mockup" loading="lazy"></div>
 <div class="credit"><span>Event identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
 </div>`};
 
