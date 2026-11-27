@@ -311,13 +311,27 @@ footer a{color:var(--ink)}
 .pback{display:flex;align-items:center;gap:18px;margin:4px 0 22px}.pback h3{margin:0;font-size:clamp(26px,3.6vw,44px);color:#fff}
 .pback .pill{background:#fff;color:#111}
 @media(max-width:600px){.pidx button{grid-template-columns:2.4em minmax(0,1fr)}.pidx .c{grid-column:2}}
+
+.ghead{justify-content:center;position:sticky}
+.ghead>div{text-align:center;padding:0 64px;min-width:0;flex:1}
+.tw .ch.sp{display:inline;animation:none;opacity:1;transform:none}.tw .wd{white-space:nowrap}
+#work{scroll-margin-top:72px}
+.ghead .x{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%)}
+.ghead h2{letter-spacing:-.05em}
+.tw{position:relative;display:inline-block;white-space:nowrap;padding:0 .06em}
+.tw .ch{display:inline-block;transform:translateY(.45em);opacity:0;animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*35ms + 60ms)}
+.tbox{position:absolute;top:-.06em;bottom:-.12em;left:0;width:0;background:#fff}
+.ton{position:absolute;inset:0;color:#0a0a0a;pointer-events:none;clip-path:inset(0 100% 0 0);padding:0 .06em}
+.pback{justify-content:center;flex-direction:column;gap:12px}
+@media(max-width:700px){.ghead h2{font-size:clamp(18px,6vw,40px)}.ghead>div{padding:0 56px}}
+@media(prefers-reduced-motion:reduce){.tw .ch{animation:none;transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero::before,.blink{animation:none}.word .ch{animation:none;transform:none;opacity:1}html{scroll-behavior:auto}.glass,.gin,.card,.mason img{transition:none}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
   <a class="brand" href="#"><img src="img/am-logo.svg" alt="AM logo" width="58" height="26"><span>Amanda Morais</span></a>
-  <ul><li><a href="#work" data-open="key-visual">Work</a></li><li><a href="#about" data-open="about">About</a></li><li><a href="#resume" data-open="about" data-sec="xp">Resume</a></li><li><a href="#contact" data-open="about" data-sec="hello">Contact</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#about" data-open="about">About</a></li><li><a href="#resume" data-open="about" data-sec="xp">Resume</a></li><li><a href="#contact" data-open="about" data-sec="hello">Contact</a></li></ul>
 </nav>
 
 <header class="hero">
@@ -422,7 +436,7 @@ const XP=[
  ['Freelance Photo Editor','Remote','2014–2021'],
  ['Photo Editor','Clic Digital Studio','2013–2017'],
  ['Photo Editor','FujiClik Studio','2012']];
-const SK=['Photoshop','Illustrator','InDesign','Lightroom','Canva','Figma','Procreate','CapCut','Google Slides','PowerPoint','AI image tools'];
+const SK=['Photoshop','Illustrator','InDesign','Lightroom','Premiere Pro','After Effects','Canva','Figma','Procreate','CapCut','Google Slides','PowerPoint','AI image tools'];
 const AW=[
  ['Best Photography Award','“Um Olhar Sob o Património” competition, City of Angra do Heroísmo, Portugal','2019'],
  ['Official photographer, “Évora com Ciência”','Photographs published in the book sponsored by the University of Évora, Portugal','2019'],
@@ -545,7 +559,7 @@ const tile=(f,c,extra='')=>{flat.push([f,c]);return `<button type="button" data-
 const sess=gs=>gs.map(g=>gal({groups:[g]})).join('<div class="sessgap"></div>');
 const pcats=s=>{const m=new Map();s.groups.forEach(g=>{const c=g.c||g.h;if(!m.has(c))m.set(c,{n:0,s:0});const v=m.get(c);v.n+=g.items.length;v.s++});return [...m]};
 const pindex=s=>`<ol class="pidx">${pcats(s).map(([c,v],i)=>`<li><button type="button" data-pcat="${esc(c)}"><span class="n">${String(i+1).padStart(2,'0')}.</span><span class="nm sw">${esc(c)}</span><span class="c">${v.s} ${v.s>1?'sessions':'session'} · ${v.n} photos</span></button></li>`).join('')}</ol>`;
-const openPcat=c=>{const s=S.find(x=>x.ig);flat=[];gbody.innerHTML=`<div class="pback"><button type="button" class="pill" data-pall>← All subjects</button><h3 class="sw">${esc(c)}</h3></div>`+sess(s.groups.filter(g=>(g.c||g.h)===c));document.getElementById('gtitle').textContent=s.t;justify();glass.scrollTop=0;gbody.querySelector('[data-pall]').focus()};
+const openPcat=c=>{const s=S.find(x=>x.ig);flat=[];gbody.innerHTML=`<div class="pback"><button type="button" class="pill" data-pall>← All subjects</button><h3 class="sw">${esc(c)}</h3></div>`+sess(s.groups.filter(g=>(g.c||g.h)===c));document.getElementById('gtitle')&&setTitle(s.t);justify();glass.scrollTop=0;gbody.querySelector('[data-pall]').focus()};
 const gal=s=>{if(s.ig)return pindex(s);let tvs='',vids='',items='';s.groups.forEach(g=>{
  if(g.cls==='tv'){tvs+=g.items.map(([f,c])=>`<div class="tvrow"><video src="img/${esc(f)}" poster="img/tv-poster.jpg" controls playsinline preload="none" aria-label="${esc(c)}"></video><p>My Black Friday key visual and campaign graphics for GT Autopeças, on air during TV Serra Dourada's Jornal do Meio-Dia. Press play to watch the segment.</p></div>`).join('');return}
  if(g.cls==='book'){const b0=flat.length;g.items.forEach(([f,c])=>flat.push([f,c]));vids+=(items?`<div class="jflow">${items}</div>`:'');items='';vids+=`<div class="book" data-ar="${g.ar}" data-b0="${b0}" data-pages='${JSON.stringify(g.items.map(x=>x[0]))}' role="region" aria-label="${esc(g.h)}, flip through the pages"></div>`;return}
@@ -579,6 +593,20 @@ const initBooks=()=>{document.querySelectorAll('.book:not(.ready)').forEach(el=>
  let x0=null;sheet.addEventListener('pointerdown',e=>{x0=e.clientX});sheet.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){flip(e.clientX<x0?1:-1)}x0=null});
  el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();flip(1)}if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}});
  paint()})};
+
+let tTok=0;const tE=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,tW=ms=>new Promise(r=>setTimeout(r,ms));
+const setTitle=t=>{const el=document.getElementById('gtitle'),my=++tTok;el.setAttribute('aria-label',t);
+ const L=()=>{let i=0;return t.split(' ').map(w=>{const r=`<span class="wd">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`;i++;return r}).join('<span class="ch sp"> </span>')};
+ el.innerHTML=`<span class="tw"><span class="base" aria-hidden="true">${L()}</span><span class="tbox"></span><span class="ton" aria-hidden="true">${L()}</span></span>`;
+ const tw=el.querySelector('.tw'),bx=el.querySelector('.tbox'),on=el.querySelector('.ton'),ch=[...el.querySelectorAll('.base .ch')];
+ const sp=t.lastIndexOf(' ');let A,B;if(sp>0){A=[sp+1,t.length-1];B=[0,sp-1]}else{const h=Math.ceil(t.length/2);A=[h,t.length-1];B=[0,h-1]}
+ const rng=([a,b])=>{const f=parseFloat(getComputedStyle(tw).fontSize),pad=f*.04;return{l:ch[a].offsetLeft-pad,r:ch[b].offsetLeft+ch[b].offsetWidth+pad}};
+ let c={l:0,r:0},sg=0;
+ const pt=()=>{const W=tw.clientWidth;bx.style.left=c.l+'px';bx.style.width=Math.max(0,c.r-c.l)+'px';on.style.clipPath=`inset(0 ${Math.max(0,W-c.r)}px 0 ${Math.max(0,c.l)}px)`};
+ const tw2=(to,ms)=>new Promise(res=>{const fr={...c},t0=performance.now();const st=now=>{if(my!==tTok)return res();const k=Math.min(1,(now-t0)/ms),e=tE(k);c={l:fr.l+(to.l-fr.l)*e,r:fr.r+(to.r-fr.r)*e};pt();k<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+ (async()=>{try{await document.fonts.ready}catch(e){}await new Promise(r=>requestAnimationFrame(r));if(my!==tTok)return;
+  const s0=rng(A);if(reduce){c=s0;pt();return}c={l:s0.l,r:s0.l};pt();await tW(500);if(my!==tTok)return;await tw2(s0,650);
+  for(;;){await tW(2600);if(my!==tTok)return;sg=1-sg;const g=rng(sg?B:A);await tw2({l:Math.min(c.l,g.l),r:Math.max(c.r,g.r)},420);if(my!==tTok)return;await tw2(g,420);if(my!==tTok)return}})()};
 const justify=()=>{document.querySelectorAll('.jflow').forEach(box=>{const W=box.clientWidth;if(!W)return;const gap=W<700?6:10,T=W<700?150:W<1100?220:260;const els=[...box.children];let row=[],sum=0;
  const put=(r,h)=>r.forEach(e=>{e.style.width=Math.max(1,Math.floor(+e.dataset.ar*h)-0.5)+'px';e.style.height=Math.floor(h)+'px'});
  els.forEach(e=>{const a=+e.dataset.ar;if(a*T>W){if(row.length){put(row,(W-gap*(row.length-1))/sum);row=[];sum=0}put([e],W/a);return}row.push(e);sum+=a;if(sum*T+gap*(row.length-1)>=W){put(row,(W-gap*(row.length-1))/sum);row=[];sum=0}});
@@ -593,10 +621,10 @@ const body=s=>{
  return ''};
 const open=(i,push=true)=>{const s=S[i];lastFocus=document.activeElement;
  document.getElementById('gk').textContent=`${num(i)} ${s.k}${s.groups?' · '+label(s):''}`;
- document.getElementById('gtitle').textContent=s.t;gbody.innerHTML=body(s);justify();initBooks();
+ document.getElementById('gtitle')&&setTitle(s.t);gbody.innerHTML=body(s);justify();initBooks();
  glass.scrollTop=0;glass.classList.add('open');document.body.classList.add('lock');
  document.getElementById('gclose').focus();if(push)try{history.replaceState(null,'','#'+s.id)}catch(e){}};
-const openCase=(id,push=true)=>{const c=CASES[id];if(!c)return;if(!glass.classList.contains('open')){lastFocus=document.activeElement;glass.classList.add('open');document.body.classList.add('lock')}document.getElementById('gk').textContent=c.k;document.getElementById('gtitle').textContent=c.t;gbody.innerHTML=c.html();glass.scrollTop=0;document.getElementById('gclose').focus();if(push)try{history.replaceState(null,'','#'+id)}catch(e){}};
+const openCase=(id,push=true)=>{const c=CASES[id];if(!c)return;if(!glass.classList.contains('open')){lastFocus=document.activeElement;glass.classList.add('open');document.body.classList.add('lock')}document.getElementById('gk').textContent=c.k;document.getElementById('gtitle')&&setTitle(c.t);gbody.innerHTML=c.html();glass.scrollTop=0;document.getElementById('gclose').focus();if(push)try{history.replaceState(null,'','#'+id)}catch(e){}};
 const goSec=id=>{const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)};
 const close=()=>{gbody.querySelectorAll('video').forEach(v=>v.pause());glass.classList.remove('open');document.body.classList.remove('lock');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus)lastFocus.focus()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c&&!c.closest('.glass')){open(+c.dataset.s);return}
