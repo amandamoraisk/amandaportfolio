@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanda Morais Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Amanda Morais, multidisciplinary visual designer: social media graphics, large format printing, packaging and illustration.">
+<link rel="icon" href="img/am-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's showreel, Swiss and confident
+   IDEA a dictionary-entry poster on grey stock, then a turning fan of section cards like a printed card deck
+   PICTURE the animated "portfolio" word with its sliding black block, and the wheel of section cards below
+   COLOUR pure white ground, black ink, her logo red #fa4646, fixed light in every theme
+   TYPE Inter Tight 800, tight tracking, lowercase + Inter for text
+   LAYOUT entry centred on the poster, wheel under it; every section opens as a black glass panel over the page */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0e0e0e;--soft:#5f6263;--line:#e3e4e5;--red:#fa4646}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.sw{font-family:'Inter Tight',Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 16px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.brand img{height:26px;width:auto}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--red)}
+.hero{position:relative;padding:clamp(20px,3vw,40px) max(5vw,16px) 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.28;pointer-events:none;animation:grain .5s steps(3) infinite}
+@keyframes grain{to{background-position:57px 31px}}
+.titlebox{position:relative;z-index:2;max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(18px,2.4vw,30px)}
+.top .dash{width:14px;height:3px;background:var(--ink);align-self:center;flex:none}
+.metarow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:10px;font:600 13px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.metarow span:last-child{text-align:right}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.entry{width:max-content;max-width:100%;margin:clamp(44px,8vw,110px) auto clamp(30px,5vw,64px)}
+.ed{text-align:right;font-size:clamp(16px,2.2vw,28px);margin-bottom:.35em}
+.the{font-style:italic;font-size:clamp(16px,2.2vw,28px);margin-bottom:-.05em}
+.word{position:relative;margin:0;font-size:clamp(58px,16vw,220px);white-space:nowrap;line-height:.9;letter-spacing:-.065em;padding-right:.08em}
+.word .ch{display:inline-block;transform:translateY(.5em);opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + 150ms)}
+@keyframes rise{to{transform:none;opacity:1}}
+.word .on{position:absolute;left:0;right:0;top:-.3em;bottom:-.3em;padding-top:.3em;color:var(--bg);pointer-events:none;clip-path:inset(0 100% 0 0)}
+.box{position:absolute;top:-.17em;bottom:-.2em;left:0;width:0;background:var(--ink)}
+.pos{font-style:italic;font-size:clamp(16px,2.2vw,28px);margin-top:calc(.3em + clamp(58px,16vw,220px)*.2)}
+.def{font-size:clamp(18px,2.6vw,32px);max-width:17em;margin:.5em 0 0;letter-spacing:-.04em;line-height:1.05}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.foot small{display:block;font:600 12px/1.3 'Inter Tight',Inter,sans-serif;margin-bottom:4px}
+.foot .sw{font-size:clamp(16px,1.9vw,22px);letter-spacing:-.035em}
+.stage{position:relative;z-index:2;height:var(--sh);margin:clamp(18px,3vw,30px) calc(-1*max(5vw,16px)) 0;overflow:hidden;--cw:184px;--ch:258px;--r:600px;--sh:500px;touch-action:pan-y}
+.wheel{position:absolute;left:50%;top:calc(var(--r) + var(--ch)/2 + 26px);width:0;height:0}
+.card{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:18px;overflow:hidden;cursor:pointer;transform:rotate(var(--a)) translateY(calc(-1*var(--r)));box-shadow:0 18px 34px -20px rgba(0,0,0,.6);transition:transform .35s ease;display:flex;flex-direction:column;justify-content:flex-end;background:#0e0e0e;color:#fff}
+.card:hover,.card:focus-visible{transform:rotate(var(--a)) translateY(calc(-1*var(--r) - 22px))}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .lab{position:relative;margin:8px;padding:9px 11px;border-radius:12px;background:rgba(14,14,14,.82);backdrop-filter:blur(6px);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .lab b{font:800 15px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.card .lab span{font:600 12px 'Inter Tight',Inter,sans-serif;color:var(--red);white-space:nowrap}
+.card.t{padding:16px;justify-content:space-between}
+.card.t .big{font:800 30px/.95 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em}
+.card.t .lab{margin:0 -8px -8px}
+.card.red{background:var(--red);color:#0e0e0e}
+.card.red .big{color:#0e0e0e}
+.card.light{background:#f1f2f2;color:#0e0e0e}
+.ctrl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:3;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(6px);padding:6px;border-radius:999px;border:1px solid var(--line)}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:18px}
+.ctrl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ctrl span{font:600 13px 'Inter Tight',Inter,sans-serif;padding:0 8px;white-space:nowrap}
+@media(max-width:700px){.stage{--cw:124px;--ch:174px;--r:360px;--sh:360px}.card .lab b{font-size:13px}.card.t .big{font-size:21px}}
+.index{padding:clamp(36px,5vw,72px) max(5vw,16px);border-top:1px solid var(--line)}
+.index ol{list-style:none;margin:0 auto;padding:0;max-width:1240px;border-top:2px solid var(--ink)}
+.index li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.index li button:hover .nm,.index li button:focus-visible .nm{color:var(--red)}
+.index li button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.index .n{font:600 14px 'Inter Tight',Inter,sans-serif;color:var(--soft)}
+.index .nm{font-size:clamp(26px,4.4vw,52px);transition:color .2s}
+.index .c{font-size:14px;color:var(--soft);white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer a{color:var(--ink)}
+.glass{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);color:#f2f2f2;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s;overscroll-behavior:contain}
+.glass.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+.gin{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 60px;transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.glass.open .gin{transform:none}
+.ghead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(18px,3vw,32px) max(5vw,16px) 14px;margin:0 calc(-1*max(5vw,16px)) 12px;background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ghead .k{font:600 13px 'Inter Tight',Inter,sans-serif;color:var(--red)}
+.ghead h2{margin:4px 0 0;font-size:clamp(32px,5.6vw,64px);color:#fff}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer}
+.x:hover{background:var(--red);border-color:var(--red)}
+.x:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.gsub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin:34px 0 14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
+.gsub h3{margin:0;font:800 20px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.gsub span{color:#b9b9b9;font-size:14px}
+.gsub:first-of-type{margin-top:8px}
+.mason{columns:4 220px;column-gap:14px}
+.mason.posts{columns:6 150px}
+.mason.wide{columns:1}
+.mason.two{columns:2 260px}
+.mason.tv{columns:1}
+.tvrow{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end}
+.tvrow p{flex:1 1 260px;max-width:40ch;margin:0;color:#e4e4e4;font-size:18px;line-height:1.45}
+.mason.tv video{display:block;width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#000}
+.mason.wide button{margin-bottom:22px}
+.mason button{all:unset;box-sizing:border-box;display:block;width:100%;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06)}
+.mason button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.mason img{width:100%;height:auto;transition:transform .4s ease}
+.mason button:hover img{transform:scale(1.03)}
+.mason figcaption{font-size:13px;color:#cfcfcf;padding:8px 10px 10px}
+.prose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prose img{border-radius:18px;width:100%}
+.lead{font:800 clamp(26px,3.4vw,40px)/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em;margin:0 0 18px;color:#fff;text-wrap:balance}
+.prose p{max-width:62ch;color:#e4e4e4}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+.jump a:hover{background:var(--red);border-color:var(--red);color:#0e0e0e}
+.asec{margin-top:clamp(48px,6vw,80px);padding-top:18px;border-top:1px solid rgba(255,255,255,.22);scroll-margin-top:110px}
+.asec>h3{font-size:clamp(28px,4vw,44px);color:#fff;margin:0 0 22px}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid #fff}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 18px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18);align-items:baseline}
+.rows b{font:800 18px/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:#fff}
+.rows small{display:block;color:#bdbdbd;font-size:14px;margin-top:3px}
+.rows .y{font:600 14px 'Inter Tight',Inter,sans-serif;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.chips li{border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--red);color:#0e0e0e;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.contactbig{font:800 clamp(28px,5vw,64px)/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em;color:#fff;text-decoration:none;overflow-wrap:anywhere;border-bottom:3px solid var(--red)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:64px 64px 70px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb p{position:absolute;left:0;right:0;bottom:16px;text-align:center;margin:0;color:#ddd;font-size:14px;padding:0 70px}
+.lb .x{position:absolute;right:14px;top:14px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:10px}.lb .next{right:10px}
+
+.mason.feat{columns:1}
+.mason.photo{columns:3 240px;column-gap:10px}
+.mason.photo button{margin-bottom:10px;border-radius:6px}
+.igbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 8px;color:#cfcfcf}
+.igbar a{color:#0e0e0e;background:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px}
+.mason.feat button{width:min(100%,460px)}
+.ctile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;background:#4e0a0d;margin:6px 0 10px;width:100%}
+.ctile:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.ctile img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10;transition:transform .5s ease}
+.ctile:hover img{transform:scale(1.03)}
+.ctile .ci{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#faf6ef}
+.ctile .zh{font:700 clamp(40px,5vw,72px)/1 'Shippori Mincho B1',serif;color:#c29a4b}
+.ctile h4{margin:10px 0 6px;font:700 clamp(26px,3vw,40px)/1 'Shippori Mincho B1',serif;letter-spacing:.12em}
+.ctile p{margin:0;color:#f2dEda;font-size:15px}
+.ctile .go{display:inline-flex;align-self:start;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#c29a4b;color:#292929;font-weight:600}
+.case{--hr:#941318;--hw:#4e0a0d;--hp:#faf6ef;--hb:#f2deda;--hk:#292929;--hg:#c29a4b;--hj:#2f6b5b;display:flex;flex-direction:column;gap:14px}
+.case img{width:100%;height:auto;border-radius:14px;display:block}
+.case .mod{border-radius:14px;padding:clamp(28px,5vw,72px)}
+.case .rice{background:var(--hp);color:var(--hk)}
+.case .wine{background:var(--hw);color:var(--hp)}
+.case .ser{font-family:'Shippori Mincho B1',serif}
+.case .k{font:600 13px 'Inter Tight',Inter,sans-serif;letter-spacing:.02em;color:var(--hr);margin:0 0 14px}
+.case .wine .k{color:var(--hg)}
+.case h3{margin:0 0 16px;font:700 clamp(30px,4vw,52px)/1.08 'Shippori Mincho B1',serif;letter-spacing:-.01em;text-wrap:balance}
+.case p{max-width:58ch;font-size:17px;line-height:1.6;margin:0 0 12px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cgrid.app{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.cgrid.app img{height:100%;object-fit:cover}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.intro .zh{font:700 clamp(64px,10vw,140px)/.95 'Shippori Mincho B1',serif;color:var(--hr)}
+.intro .en{font:700 clamp(30px,4vw,52px)/1 'Shippori Mincho B1',serif;letter-spacing:.14em;margin-top:8px}
+.intro dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin:0;font-size:15px}
+.intro dt{color:#8a6f6a}
+.intro dd{margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.venn{width:100%;max-width:520px;justify-self:center}
+.sym{background:#fff;border-radius:14px;padding:clamp(16px,3vw,40px)}
+.sw{min-width:0}
+.pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:22px}
+.pal div{border-radius:12px;min-height:clamp(200px,24vw,320px);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.45;border:1px solid rgba(0,0,0,.08)}
+.pal b{font:700 15px/1.2 'Shippori Mincho B1',serif;display:block}
+.pal small{opacity:.8;font-size:11px;display:block;font-variant-numeric:tabular-nums}
+.prop{display:flex;height:42px;border-radius:10px;overflow:hidden;margin-top:18px;border:1px solid rgba(0,0,0,.12)}
+.prop span{display:flex;align-items:center;padding-left:10px;font:600 12px 'Inter Tight',Inter,sans-serif;white-space:nowrap}
+.typo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.spec .big{font:700 clamp(80px,12vw,170px)/1 'Shippori Mincho B1',serif;color:var(--hr)}
+.spec .abc{font:400 clamp(16px,1.8vw,22px)/1.5 'Shippori Mincho B1',serif;word-break:break-all;margin-top:18px}
+.spec .zhl{font-family:'Shippori Mincho B1',serif;font-size:clamp(18px,2vw,26px);margin:6px 0}
+.credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding:22px 0 6px;color:#cfcfcf;font-size:14px}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:600}
+.back:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.ctile,.intro,.split,.typo,.cgrid,.cgrid.app{grid-template-columns:minmax(0,1fr)}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}.pal div{min-height:150px}.prop span{font-size:0;padding:0}}
+@media(max-width:760px){.prose{grid-template-columns:minmax(0,1fr)}.lb{padding:60px 12px 70px}.lb .nav{top:auto;bottom:8px;transform:none}}
+@media(max-width:600px){nav ul{gap:2px 14px;font-size:15px}.brand span{display:none}.index li button{grid-template-columns:2.4em minmax(0,1fr)}.index .c{grid-column:2}.metarow{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero::before,.blink{animation:none}.word .ch{animation:none;transform:none;opacity:1}html{scroll-behavior:auto}.glass,.gin,.card,.mason img{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="#"><img src="img/am-logo.svg" alt="AM logo" width="58" height="26"><span>Amanda Morais</span></a>
+  <ul><li><a href="#work" data-open="key-visual">Work</a></li><li><a href="#about" data-open="about">About</a></li><li><a href="#resume" data-open="about" data-sec="xp">Resume</a></li><li><a href="#contact" data-open="about" data-sec="hello">Contact</a></li></ul>
+</nav>
+
+<header class="hero">
+  <div class="titlebox">
+    <div class="top sw"><i class="dash" aria-hidden="true"></i><span>multidisciplinary visual designer</span></div>
+    <div class="metarow"><span>@amndmrs</span><span><b id="hh">10</b><b class="blink">:</b><b id="mm">00</b></span><span id="date">2026</span></div>
+    <div class="entry">
+      <div class="ed sw">portfolio 2026</div>
+      <div class="the sw">the</div>
+      <h1 class="word sw" id="word" aria-label="Amanda Morais portfolio"></h1>
+      <div class="pos sw">noun</div>
+      <p class="def sw">a body of work that shows what someone can create. this one, since 2010.</p>
+    </div>
+    <div class="foot">
+      <div><small>Amanda Morais</small><span class="sw">graphic design, branding, print and illustration</span></div>
+      <div style="text-align:right"><small>Brazil</small><span class="sw">+</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-label="Portfolio sections">
+    <div class="wheel" id="wheel"></div>
+    <div class="ctrl"><button type="button" id="prev" aria-label="Previous section">←</button><span>pick a card</span><button type="button" id="next" aria-label="Next section">→</button></div>
+  </div>
+</header>
+
+<section class="index" id="work" aria-label="All sections">
+  <ol id="index"></ol>
+</section>
+
+<footer><span>© 2026 Amanda Morais</span><span><a href="mailto:amndmrs@gmail.com">amndmrs@gmail.com</a> · +55 62 98402-0875</span></footer>
+
+<div class="glass" id="glass" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="gin">
+    <div class="ghead"><div><div class="k" id="gk"></div><h2 class="sw" id="gtitle"></h2></div><button class="x" id="gclose" type="button" aria-label="Close">×</button></div>
+    <div id="gbody"></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbclose" type="button" aria-label="Close image">×</button>
+  <button class="x nav prev" id="lbprev" type="button" aria-label="Previous image">←</button>
+  <img id="lbimg" alt="">
+  <button class="x nav next" id="lbnext" type="button" aria-label="Next image">→</button>
+  <p id="lbcap"></p>
+</div>
+
+<script>
+{
+const r=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>`${p}-${String(a+i).padStart(2,'0')}.jpg`);
+const S=[
+ {id:'key-visual',t:'Key Visual',k:'Work',cover:'new-cover.jpg',groups:[
+   {h:'Black Friday GT on TV',n:'Campaign aired on TV Serra Dourada · Jornal do Meio-Dia',cls:'tv',items:[['tv-black-gt.mp4','Black GT Autopeças on TV Serra Dourada']]},
+   {h:'GT Autopeças key visuals',n:'Campaigns 2026 · 1920×1080',cls:'wide',items:[['new-01.jpg','Black Friday key visual, GT Autopeças'],['new-02.jpg','Key visual “Peças para qualquer veículo”, GT Autopeças'],['new-03.jpg','Campaign “Eu compro na GT Autopeças”']]}]},
+ {id:'branding',t:'Branding',k:'Logos and mockups',cover:'huayi-card.jpg',cases:['huayi'],groups:[
+   {h:'Engrenagem GT event identity',n:'Event logo, apparel and stationery mockups · 04–05 December',cls:'two',items:[['new-04.jpg','Engrenagem GT event post'],['new-05.jpg','T-shirt back, “Cada peça move o todo”'],['new-06.jpg','T-shirt front with event logo'],['new-07.jpg','Notebook cover mockup']]}]},
+ {id:'social',t:'Social media graphics',k:'Work',cover:'social-07.jpg',groups:[
+   {h:'Envision Education',n:'Open house campaign · 1080×1350',cls:'feat',items:[['social-envision.jpg','Open house post for Envision Education']]},
+   {h:'Feed and story posts',n:'1080×1440 · 1080×1920',cls:'posts',items:r('social',1,48).map(f=>[f,'Social media post'])},
+   {h:'Campaign mockups and web',n:'Instagram, LinkedIn, site',items:r('social',49,54).map(f=>[f,'Campaign mockup'])}]},
+ {id:'print',t:'Print',k:'Work',cover:'print-01.jpg',groups:[
+   {h:'Envision Education trifold brochure',n:'Open house brochure · letter, tri-fold',cls:'wide',items:[['brochure-mockup-inside.jpg','Trifold brochure mockup, inside spread'],['brochure-mockup-cover.jpg','Trifold brochure mockup, cover'],['brochure-mockup-flat.jpg','Outside and inside spreads'],['brochure-outside.jpg','Outside spread, flat'],['brochure-inside.jpg','Inside spread, flat']]},
+   {h:'Banners and calendar',n:'3.5 × 3 m · 0.9 × 1.2 m · A3',items:[['print-01.jpg','Banner, 3.5 m × 3 m'],['print-02.jpg','Banner, 0.9 m × 1.2 m'],['print-03.jpg','Single-sheet calendar, A3']]},
+   {h:'Billboards',n:'18 × 3 m · 9 × 3 m',items:[['print-04.jpg','Double billboard, 18 m × 3 m'],['print-05.jpg','Billboard, 9 m × 3 m']]},
+   {h:'Exhibition booth graphics',n:'Event stand',items:r('print',6,10).map(f=>[f,'Exhibition booth graphics'])},
+   {h:'Vehicle, flag and packaging',n:'Wrap · feather flag · kraft box',items:[['print-11.jpg','One-way vision rear window graphic'],['print-12.jpg','Feather flag'],['print-13.jpg','Kraft pillow box packaging'],['print-14.jpg','Kraft pillow box packaging'],['print-15.jpg','Vehicle wrap'],['print-16.jpg','Vehicle wrap']]},
+   {h:'Project showcase',n:'Installed work',items:r('print',17,21).map(f=>[f,'Project showcase'])}]},
+ {id:'illustrations',t:'Illustrations',k:'Work',cover:'illus-03.jpg',groups:[
+   {h:'Digital and hand illustration',n:'Procreate · Illustrator · ink',items:r('illus',1,21).map(f=>[f,'Illustration'])},
+   {h:'Concept character',n:'Procreate',items:[['illus-22.jpg','Concept character made in Procreate']]},
+   {h:'Escarrapachei-me na Alembradura!',n:'Exhibition, Sociedade Harmonia Eborense, Portugal 2019',items:r('illus',23,26).map(f=>[f,'Hand and vector illustration for the exhibition, Portugal 2019'])},
+   {h:'Illustrations for TV commercials',n:'Vector, built to be animated',items:[['illus-27.jpg','Custom vector illustrations for TV commercials']]}]},
+ {id:'photography',t:'Photography',k:'Product, corporate, architecture, event, sport, family and portrait sessions',cover:'photo-card.jpg',ig:true,groups:[
+   {h:'Product · Lumen & Soul editorial',n:'Black and white campaign · mirror, smoke and satin',cls:'photo',items:[['photo-lsbw-01.jpg','Lighting the candle with a match'],['photo-lsbw-02.jpg','Three black candles in smoke'],['photo-lsbw-03.jpg','White candles on black satin'],['photo-lsbw-04.jpg','Black candle and open candle on mirror'],['photo-lsbw-05.jpg','Black tin candles in smoke'],['photo-lsbw-06.jpg','White tins with wooden lids on satin'],['photo-lsbw-07.jpg','Black candle with lid, backlit'],['photo-lsbw-08.jpg','White candle in smoke'],['photo-lsbw-09.jpg','Black candle on white, reflection'],['photo-lsbw-10.jpg','Two black candles, high key']]},
+   {h:'Product · Lumen & Soul signature line',n:'Candles and diffusers · still life and lifestyle',cls:'photo',items:[['photo-ls-01.jpg','Red candle on satin'],['photo-ls-02.jpg','Black candle with open book'],['photo-ls-03.jpg','White candle lit, dark setting'],['photo-ls-04.jpg','Gift bag, diffuser and tin candles with gold flakes'],['photo-ls-05.jpg','Red candle by the mirror'],['photo-ls-06.jpg','Gel candle on vintage books'],['photo-ls-07.jpg','Red candle, logo detail'],['photo-ls-08.jpg','Black candle with dried flowers'],['photo-ls-09.jpg','Imaginary candle with tulle'],['photo-ls-10.jpg','Green candle with pampas grass'],['photo-ls-11.jpg','Imaginary candle with books'],['photo-ls-12.jpg','Candles with wooden lids and pampas'],['photo-ls-13.jpg','Ribbed glass candle with dried branches'],['photo-ls-14.jpg','Reed diffuser held at the window'],['photo-ls-15.jpg','Room spray, diffuser and candle on a wooden tray'],['photo-ls-16.jpg','Reed diffuser, lifestyle detail'],['photo-ls-17.jpg','Lighting the white candle with a branded match'],['photo-ls-18.jpg','Tin candle and branded matches'],['photo-ls-19.jpg','Tin candle and matches on glass, warm bokeh']]},
+   {h:'Product · Lumen & Soul Christmas',n:'Christmas candle collection · styling and still life',cls:'photo',items:[['photo-lumen-01.jpg','Holiday collection styled under the tree'],['photo-lumen-02.jpg','Glitter candles, flat lay'],['photo-lumen-03.jpg','Shaped candles and gift boxes'],['photo-lumen-04.jpg','Gift box with tag and ribbon'],['photo-lumen-05.jpg','Gold flake candles, still life'],['photo-lumen-06.jpg','Gift box set on red satin'],['photo-lumen-07.jpg','Green marbled candles, lit'],['photo-lumen-08.jpg','Tin candles with light box sign'],['photo-lumen-09.jpg','Tin candle box set, lit'],['photo-lumen-10.jpg','Tree candle with red ribbon'],['photo-lumen-11.jpg','Coloured tree candles, flat lay'],['photo-lumen-12.jpg','Branded satin pouches on the tree']]},
+   {h:'Corporate · Empilhadeira Santana',n:'Industrial and institutional photos · workshop, fleet and facade',cls:'photo',items:[['photo-santana-01.jpg','Boom lift in front of the Santana headquarters'],['photo-santana-02.jpg','Technician servicing a forklift'],['photo-santana-03.jpg','Operator on the boom platform'],['photo-santana-04.jpg','Boom lift and branded facade'],['photo-santana-05.jpg','Technician at work, detail'],['photo-santana-06.jpg','Boom lift at full reach'],['photo-santana-07.jpg','Technician running diagnostics on a laptop'],['photo-santana-08.jpg','Boom platform by the facade'],['photo-santana-09.jpg','Technician close-up with safety gear'],['photo-santana-10.jpg','Two boom lifts and scissor lift on site'],['photo-santana-11.jpg','Forklift loading a truck at the dock'],['photo-santana-12.jpg','Forklifts on the truck bed']]},
+   {h:'Sport lifestyle · beach tennis',n:'Personal session · court, sand and street',cls:'photo',items:[['photo-sport-01.jpg','Flat lay on the sand, through the racket'],['photo-sport-02.jpg','Jump shot on the court'],['photo-sport-03.jpg','Seated on the car with racket and bag'],['photo-sport-04.jpg','Smiling with water bottle'],['photo-sport-05.jpg','Walking away, looking back']]},
+   {h:'Architecture · residential condominium',n:'Entrance, amenities and interiors',cls:'photo',items:[['photo-arch-01.jpg','Condominium entrance and gatehouse'],['photo-arch-02.jpg','Container market in the gardens'],['photo-arch-03.jpg','Administration office interior']]},
+   {h:'Architecture · Soluti Space coworking',n:'Interiors · workspaces, lounges and lobby',cls:'photo',items:[['photo-soluti-01.jpg','Branded wall and lounge'],['photo-soluti-02.jpg','Lounge with green bench and café'],['photo-soluti-03.jpg','Shared desks under the planted ceiling'],['photo-soluti-04.jpg','Open-plan workspace'],['photo-soluti-05.jpg','Café counter with wooden stools'],['photo-soluti-06.jpg','Locker room with ring lights'],['photo-soluti-07.jpg','Meeting room with timber baffles'],['photo-soluti-08.jpg','Long desk with mural'],['photo-soluti-09.jpg','Café tables and green bar'],['photo-soluti-10.jpg','Lobby with turnstiles']]},
+   {h:'Event · Dra. Marianne Abdalla',n:'Event coverage · venue, guests and details',cls:'photo',items:[['photo-event-01.jpg','Branded light wall'],['photo-event-02.jpg','Venue interior during the event'],['photo-event-03.jpg','Host welcoming guests'],['photo-event-04.jpg','Portrait by the green wall'],['photo-event-05.jpg','Food detail at the bar']]},
+   {h:'Maternity',n:'Studio session · high key and colour',cls:'photo',items:[['photo-maternity-01.jpg','Backlit silhouette, black and white'],['photo-maternity-02.jpg','Blue drape portrait'],['photo-maternity-03.jpg','Kneeling profile, black bodysuit']]},
+   {h:'Family · newborn',n:'Lifestyle family session at home',cls:'photo',items:[['photo-family-01.jpg','Backlit silhouette, black and white'],['photo-family-02.jpg','Parents and baby, close embrace'],['photo-family-03.jpg','Family on the sofa, warm light'],['photo-family-04.jpg','Silhouette with sleeping baby']]},
+   {h:'Corporate portraits',n:'Executive and personal branding headshots · interiors and natural light',cls:'photo',items:[['photo-corp2-01.jpg','Executive in blue suit on green armchair'],['photo-corp2-02.jpg','Executive portrait, white blazer'],['photo-corp2-03.jpg','Executive in navy suit, smiling'],['photo-corp2-04.jpg','Standing portrait by the blinds'],['photo-corp2-05.jpg','Close portrait, grey blazer'],['photo-corp2-06.jpg','Executive portrait, black turtleneck'],['photo-corp2-07.jpg','Business partners, arms crossed'],['photo-corp2-08.jpg','Executive in blue suit, seated'],['photo-corp2-09.jpg','Executive standing in the hallway'],['photo-corp2-10.jpg','Executive seated, wide angle']]},
+   {h:'Executive team session',n:'Corporate portraits · warm interiors and low-key light',cls:'photo',items:[['photo-team-01.jpg','Seated on the white sofa, smiling'],['photo-team-02.jpg','Thoughtful portrait by the counter'],['photo-team-03.jpg','Portrait at the marble table'],['photo-team-04.jpg','Seated portrait, warm light'],['photo-team-05.jpg','Executive in blue blazer'],['photo-team-06.jpg','Executive in white shirt'],['photo-team-07.jpg','Portrait with hand on chin, dark backdrop'],['photo-team-08.jpg','Executive portrait, grey backdrop']]},
+   {h:'Personal branding',n:'Professional portraits · soft natural light',cls:'photo',items:[['photo-brand-01.jpg','Smiling with tablet'],['photo-brand-02.jpg','Arms crossed by the wall'],['photo-brand-03.jpg','Leaning on the table, smiling'],['photo-brand-04.jpg','Seated close-up, smiling']]},
+   {h:'Editorial portrait · rock',n:'Studio session · high key, low key and black and white',cls:'photo',items:[['photo-rock-01.jpg','Black and white close-up with light flare'],['photo-rock-02.jpg','Seated studio portrait with boots'],['photo-rock-03.jpg','Low-key portrait from above'],['photo-rock-04.jpg','Black and white close-up, leather jacket'],['photo-rock-05.jpg','Colour close-up, leather jacket'],['photo-rock-06.jpg','Seated on the floor with harness and light stand'],['photo-rock-07.jpg','Hair in motion, harness look']]},
+   {h:'Beauty portrait',n:'Studio session · warm light and dark backdrop',cls:'photo',items:[['photo-beauty-01.jpg','Studio portrait, black top'],['photo-beauty-02.jpg','Seated studio portrait, white dress'],['photo-beauty-03.jpg','Beauty portrait, hands in hair']]},
+   {h:'Low-key portrait',n:'Studio session · tattoo and attitude',cls:'photo',items:[['photo-tattoo-01.jpg','Low-key portrait with tattoo sleeve'],['photo-tattoo-02.jpg','Close-up, tattoo sleeve']]},
+   {h:'Portrait session',n:'Studio portraits · natural expression',cls:'photo',items:[['photo-portrait-3.jpg','Close portrait, studio'],['photo-portrait-1.jpg','Seated portrait, studio'],['photo-portrait-2.jpg','Portrait with mug, studio']]},
+   {h:'Executive portraits',n:'Personal branding session · studio and textured backdrop',cls:'photo',items:[['photo-exec-4.jpg','Executive portrait, grey blazer'],['photo-exec-2.jpg','Seated executive portrait'],['photo-exec-1.jpg','Full-length executive portrait'],['photo-exec-3.jpg','Executive portrait, coat over shoulder'],['photo-exec-5.jpg','Portrait on textured backdrop'],['photo-exec-6.jpg','Portrait in white shirt, textured backdrop']]},
+   {h:'Corporate · QualiT',n:'Product and spokesperson photos for social media',cls:'photo',items:[['photo-corp-1.jpg','QualiT spokesperson presenting diagnostic tools'],['photo-corp-2.jpg','QualiT spokesperson portrait with products']]}]},
+ {id:'about',t:'About me',k:'Profile, experience and contact',cover:'amanda.jpg'}
+];
+const XP=[
+ ['Freelance Senior Graphic Designer','Vello Agency','2025–2026'],
+ ['Freelance Senior Graphic Designer','FlashPrint print shop','2025–2026'],
+ ['Freelance Senior Graphic Designer','Uaha Agency','2025'],
+ ['Graphic Designer','Adão Imóveis, real estate','2022–2025'],
+ ['Graphic Designer','Leder Pinheiro Sports Shooting Club','2021'],
+ ['Freelance Communication Assistant','Municipal Council of Évora, Portugal','2018'],
+ ['Freelance Photo Editor','Remote','2014–2021'],
+ ['Photo Editor','Clic Digital Studio','2013–2017'],
+ ['Photo Editor','FujiClik Studio','2012']];
+const SK=['Photoshop','Illustrator','InDesign','Lightroom','Canva','Figma','Procreate','CapCut','Google Slides','PowerPoint','AI image tools'];
+const AW=[
+ ['Best Photography Award','“Um Olhar Sob o Património” competition, City of Angra do Heroísmo, Portugal','2019'],
+ ['Official photographer, “Évora com Ciência”','Photographs published in the book sponsored by the University of Évora, Portugal','2019'],
+ ['Exhibition “Escarrapachei-me na Alembradura!”','Digital and handmade illustrations at Sociedade Harmonia Eborense: the Alentejo through an immigrant’s eyes','2019']];
+
+const PAL=[['Huayi Red','941318','148 19 24','0 87 84 42','#fff'],['Wine','4E0A0D','78 10 13','0 87 83 69','#fff'],['Rice Paper','FAF6EF','250 246 239','0 2 4 2','#292929'],['Blush','F2DEDA','242 222 218','0 8 10 5','#292929'],['Ink','292929','41 41 41','0 0 0 84','#fff'],['Imperial Gold','C29A4B','194 154 75','0 21 61 24','#292929'],['Jade','2F6B5B','47 107 91','56 0 15 58','#fff']];
+const PROP=[['941318',40,'#fff'],['4E0A0D',22,'#fff'],['FAF6EF',15,'#292929'],['F2DEDA',10,'#292929'],['292929',7,'#fff'],['C29A4B',4,'#292929']];
+const CASES={huayi:{t:'Huayi',k:'Branding · Visual identity 2026',html:()=>`<div class="case">
+<img src="img/huayi-cover.jpg" alt="Huayi brand symbol and name in gold on a wine-red pattern">
+<div class="mod rice intro"><div><div class="zh">華藝</div><div class="en">HUAYI</div></div><div><p>Visual identity for Huayi, a Chinese cultural community. Through a strategic analysis of the briefing, three personality traits were defined; they guide the concept and the whole foundation of the identity.</p><dl><dt>Client</dt><dd>Huayi</dd><dt>Year</dt><dd>2026</dd><dt>Scope</dt><dd>Brand personality, symbol, logo system, color palette, typography, applications</dd><dt>Design</dt><dd>Amanda Morais</dd></dl></div></div>
+<div class="mod rice split"><div><p class="k">01 · Brand personality</p><h3>Welcoming, cultural and rooted in community.</h3><p>Three traits drawn from the briefing set the tone for every decision, from the brushstroke symbol to the warm, celebratory palette.</p></div>
+<svg class="venn" viewBox="0 0 520 220" role="img" aria-label="Three overlapping circles: Welcoming, Cultural, Community"><g fill="none" stroke="#941318" stroke-width="1.5"><circle cx="110" cy="110" r="98"/><circle cx="260" cy="110" r="98"/><circle cx="410" cy="110" r="98"/></g><g font-family="Shippori Mincho B1,serif" font-size="19" fill="#292929" text-anchor="middle"><text x="95" y="116">Welcoming</text><text x="260" y="116">Cultural</text><text x="425" y="116">Community</text></g></svg></div>
+<div class="mod wine split"><div class="sym"><img src="img/huayi-symbol.jpg" alt="Huayi brushstroke symbol" style="border-radius:0"></div><div><p class="k">02 · Brand symbol</p><h3>A person in motion, written in brushstrokes.</h3><p>Inspired by Chinese calligraphy, the symbol is made of brushstrokes that form a person in motion. Dry-brush “flying white” strokes and an enso-like circle root it in ink painting.</p><p>The circle stands for community and continuity across generations, core values of Huayi.</p></div></div>
+<div class="mod rice"><p class="k">03 · Logo system</p><h3>Vertical, horizontal and bilingual lockups.</h3><p>Wordmark and Chinese name set in Shippori Mincho B1 Bold, tracking 70.</p></div>
+<div class="cgrid"><img src="img/huayi-logo-vertical.jpg" alt="Vertical lockup with Chinese name" loading="lazy"><img src="img/huayi-logo-horizontal-zh.jpg" alt="Horizontal lockup with Chinese name" loading="lazy"></div>
+<img src="img/huayi-logo-horizontal.jpg" alt="Horizontal lockup with HUAYI wordmark" loading="lazy">
+<img src="img/huayi-board.jpg" alt="Logo variations on red, wine, blush and gold" loading="lazy">
+<div class="mod rice"><p class="k">04 · Color palette</p><h3>The red of luck and celebration.</h3><p>Inspired by red, the color of luck and celebration in Chinese culture, the palette pairs red and wine with rice-paper neutrals, plus imperial gold and jade accents for warmth, contrast and a living heritage.</p>
+<div class="pal">${PAL.map(([n,h,rgb,c,ink])=>`<div style="background:#${h};color:${ink}"><b>${n}</b><span>HEX ${h}<small>RGB ${rgb}</small><small>CMYK ${c}</small></span></div>`).join('')}</div>
+<div class="prop" aria-label="Proportion of use">${PROP.map(([h,v,ink])=>`<span style="flex:${v};background:#${h};color:${ink}">${v}%</span>`).join('')}</div></div>
+<div class="typo"><div class="mod rice spec"><p class="k">05 · Typography</p><div class="big">華藝 Aa</div><p style="margin-top:10px"><b>Shippori Mincho B1</b> · primary, for the wordmark, Chinese name and titles.</p><div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div><div class="zhl" style="font-weight:400">華藝文化 · 傳承 · 社區 · 新春聯歡會</div><div class="zhl" style="font-weight:700">華藝文化 · 傳承 · 社區 · 新春聯歡會</div></div>
+<div class="mod rice" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px"><div><p class="k">Secondary</p><p><b>Now</b> · clean geometric sans for information and body text.</p></div><img src="img/huayi-type-now.jpg" alt="Now typeface specimen" style="border-radius:0" loading="lazy"></div></div>
+<div class="cgrid"><img src="img/huayi-rice.jpg" alt="Gold vertical lockup on rice paper" loading="lazy"><img src="img/huayi-wine.jpg" alt="Gold logo with Chinese name on wine" loading="lazy"></div>
+<div class="mod wine"><p class="k">06 · Applications</p><h3>From the metro wall to the Lunar New Year poster.</h3><p>The system carries across signage, merchandise, print and event photography.</p></div>
+<img src="img/huayi-metro.jpg" alt="Huayi poster in a metro station" loading="lazy">
+<div class="cgrid app"><img src="img/huayi-tote.jpg" alt="Huayi tote bag mockup" loading="lazy"><img src="img/huayi-poster.jpg" alt="Lunar New Year Celebration poster" loading="lazy"></div>
+<img src="img/huayi-kids.jpg" alt="Children performing at a Huayi event with the logo" loading="lazy">
+<div class="credit"><span>Visual identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
+</div>`}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=s=>s.groups?s.groups.reduce((a,g)=>a+g.items.length,0):0;
+const num=i=>String(i+1).padStart(2,'0')+'.';
+// wheel
+const wheel=document.getElementById('wheel'),N=S.length*3,STEP=360/N;
+wheel.innerHTML=Array.from({length:N},(_,i)=>{const s=S[i%S.length],j=i%S.length;const lab=`<span class="lab"><b>${esc(s.t)}</b><span>${num(j)}</span></span>`;
+ return s.type?`<button type="button" class="card ${s.type}" data-s="${j}" style="--a:${i*STEP}deg" aria-label="Open ${esc(s.t)}"${i>=S.length?' tabindex="-1"':''}><span class="big">${s.big}</span>${lab}</button>`
+ :`<button type="button" class="card" data-s="${j}" style="--a:${i*STEP}deg" aria-label="Open ${esc(s.t)}"${i>=S.length?' tabindex="-1"':''}><img src="img/${s.cover}" alt="" loading="lazy">${lab}</button>`}).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rot=0,target=null,paused=false,last=performance.now();
+const stage=document.getElementById('stage');
+stage.addEventListener('pointerenter',()=>paused=true);stage.addEventListener('pointerleave',()=>paused=false);
+stage.addEventListener('focusin',()=>paused=true);stage.addEventListener('focusout',()=>paused=false);
+const spin=now=>{const dt=Math.min(64,now-last);last=now;
+ if(target!==null){rot+=(target-rot)*Math.min(1,dt/120);if(Math.abs(target-rot)<.05){rot=target;target=null}}
+ else if(!paused&&!reduce&&!document.body.classList.contains('lock'))rot-=dt*.004;
+ wheel.style.transform=`rotate(${rot}deg)`;requestAnimationFrame(spin)};
+requestAnimationFrame(spin);
+const nudge=d=>{const base=target??rot;target=Math.round(base/STEP)*STEP+d*STEP};
+document.getElementById('prev').addEventListener('click',()=>nudge(1));
+document.getElementById('next').addEventListener('click',()=>nudge(-1));
+let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});stage.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)nudge(e.clientX<sx?-1:1);sx=null});
+// index list
+document.getElementById('index').innerHTML=S.map((s,i)=>`<li><button type="button" data-s="${i}"><span class="n">${num(i)}</span><span class="nm sw">${esc(s.t)}</span><span class="c">${s.groups?count(s)+' pieces':esc(s.k)}</span></button></li>`).join('');
+// glass panel
+const glass=document.getElementById('glass'),gbody=document.getElementById('gbody');
+let flat=[],lastFocus=null;
+const body=s=>{
+ if(s.groups){flat=[];return (s.ig?`<div class="igbar"><span>Product, corporate, architecture, event, sport, family and portrait sessions, shot and edited by me.</span><a href="https://www.instagram.com/ama_ndafoto/" target="_blank" rel="noopener">More on Instagram · @ama_ndafoto</a></div>`:'')+(s.cases?s.cases.map(c=>`<button class="ctile" type="button" data-case="${c}" aria-label="Open the Huayi visual identity case"><img src="img/huayi-cover.jpg" alt=""><span class="ci"><span><span class="zh">華藝</span><h4>HUAYI</h4><p>Visual identity · symbol, logo system, palette, typography and applications · 2026</p></span><span class="go">View case →</span></span></button><div class="gsub"><h3>More branding</h3><span>Logos and mockups</span></div>`).join(''):'')+s.groups.map(g=>`<div class="gsub"><h3>${esc(g.h)}</h3><span>${esc(g.n)} · ${g.items.length}</span></div><div class="mason ${g.cls||''}">${g.cls==='tv'?g.items.map(([f,c])=>`<div class="tvrow"><video src="img/${esc(f)}" poster="img/tv-poster.jpg" controls playsinline preload="none" aria-label="${esc(c)}"></video><p>My Black Friday key visual and campaign graphics for GT Autopeças, on air during TV Serra Dourada's Jornal do Meio-Dia. Press play to watch the segment.</p></div>`).join(''):g.items.map(([f,c])=>{flat.push([f,c]);return `<button type="button" data-f="${flat.length-1}" aria-label="View: ${esc(c)}"><img src="img/${f}" alt="${esc(c)}" loading="lazy">${(g.cls==='posts'||g.cls==='photo')?'':`<figcaption>${esc(c)}</figcaption>`}</button>`}).join('')}</div>`).join('')}
+ if(s.id==='about')return `<p class="jump"><a href="#xp" data-sec="xp">Experience &amp; skills</a><a href="#awards" data-sec="awards">Career achievements</a><a href="#hello" data-sec="hello">Contact</a></p><div class="prose"><img src="img/amanda.jpg" alt="Portrait of Amanda Morais"><div><p class="lead">Design with purpose and passion.</p><p>Multidisciplinary visual designer with more than a decade of experience (since 2010), specialising in high-impact graphic design, print production, packaging and digital assets.</p><p>I combine the technical precision of Adobe Creative Cloud (Illustrator, Photoshop, InDesign) with agile workflows in Canva and AI-driven creation tools. Methodical and detail-oriented, I like turning complex briefs into clean, bold and engaging work.</p></div></div>`+ABOUT2();
+ function ABOUT2(){return `<section class="asec" id="xp"><h3 class="sw">Experience &amp; skills</h3><div class="prose"><div><p class="lead">Experience</p><ul class="rows">${XP.map(([a,b,y])=>`<li><div><b>${esc(a)}</b><small>${esc(b)}</small></div><span class="y">${esc(y)}</span></li>`).join('')}</ul></div><div><p class="lead">Skills</p><ul class="chips">${SK.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><p style="margin-top:26px">Graphic design · print production and large format · packaging · social media · illustration · photo editing and retouching.</p></div></div></section>`+ABOUT3()}
+ function ABOUT3(){return `<section class="asec" id="awards"><h3 class="sw">Career achievements</h3><ul class="rows">${AW.map(([a,b,y])=>`<li><div><b>${esc(a)}</b><small>${esc(b)}</small></div><span class="y">${esc(y)}</span></li>`).join('')}</ul></section>`+ABOUT4()}
+ function ABOUT4(){return `<section class="asec" id="hello"><h3 class="sw">Contact</h3><p class="lead" style="max-width:20ch">Have a brief? Send it over.</p><p style="margin:30px 0 14px"><a class="contactbig" id="mail" href="mailto:amndmrs@gmail.com">amndmrs@gmail.com</a></p><p style="font-size:20px;color:#fff">+55 62 98402-0875</p><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><button class="pill" type="button" id="copymail">Copy email</button><a class="pill" style="background:#fff" href="https://wa.me/5562984020875" target="_blank" rel="noopener">WhatsApp</a><a class="pill" style="background:#fff" href="https://www.instagram.com/ama_ndafoto/" target="_blank" rel="noopener">Instagram · @ama_ndafoto</a></p></section>`}
+ return ''};
+const open=(i,push=true)=>{const s=S[i];lastFocus=document.activeElement;
+ document.getElementById('gk').textContent=`${num(i)} ${s.k}${s.groups?' · '+count(s)+' pieces':''}`;
+ document.getElementById('gtitle').textContent=s.t;gbody.innerHTML=body(s);
+ glass.scrollTop=0;glass.classList.add('open');document.body.classList.add('lock');
+ document.getElementById('gclose').focus();if(push)try{history.replaceState(null,'','#'+s.id)}catch(e){}};
+const openCase=(id,push=true)=>{const c=CASES[id];if(!c)return;if(!glass.classList.contains('open')){lastFocus=document.activeElement;glass.classList.add('open');document.body.classList.add('lock')}document.getElementById('gk').textContent=c.k;document.getElementById('gtitle').textContent=c.t;gbody.innerHTML=c.html();glass.scrollTop=0;document.getElementById('gclose').focus();if(push)try{history.replaceState(null,'','#'+id)}catch(e){}};
+const goSec=id=>{const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)};
+const close=()=>{gbody.querySelectorAll('video').forEach(v=>v.pause());glass.classList.remove('open');document.body.classList.remove('lock');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus)lastFocus.focus()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c&&!c.closest('.glass')){open(+c.dataset.s);return}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(S.findIndex(s=>s.id===o.dataset.open));if(o.dataset.sec)goSec(o.dataset.sec);return}
+ const sc=e.target.closest('.glass [data-sec]');if(sc){e.preventDefault();goSec(sc.dataset.sec);return}
+ const g=e.target.closest('[data-go]');if(g){open(S.findIndex(s=>s.id===g.dataset.go));return}
+ const cs=e.target.closest('[data-case]');if(cs){openCase(cs.dataset.case);return}
+ if(e.target.closest('[data-backcase]')){open(S.findIndex(x=>x.id==='branding'));return}
+ const f=e.target.closest('[data-f]');if(f){lbOpen(+f.dataset.f);return}
+ if(e.target.id==='copymail'){const b=e.target;navigator.clipboard.writeText('amndmrs@gmail.com').then(()=>b.textContent='Copied!',()=>b.textContent='amndmrs@gmail.com');setTimeout(()=>b.textContent='Copy email',2200)}});
+document.getElementById('gclose').addEventListener('click',close);
+glass.addEventListener('click',e=>{if(e.target===glass)close()});
+// lightbox
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');let li=0;
+const lbShow=()=>{const [f,c]=flat[li];lbimg.src='img/'+f;lbimg.alt=c;document.getElementById('lbcap').textContent=`${c} · ${li+1} / ${flat.length}`};
+const lbOpen=i=>{li=i;lbShow();lb.classList.add('open');document.getElementById('lbclose').focus()};
+const lbClose=()=>{lb.classList.remove('open');const b=gbody.querySelector(`[data-f="${li}"]`);if(b)b.focus()};
+const lbGo=d=>{li=(li+d+flat.length)%flat.length;lbShow()};
+document.getElementById('lbclose').addEventListener('click',lbClose);
+document.getElementById('lbprev').addEventListener('click',()=>lbGo(-1));
+document.getElementById('lbnext').addEventListener('click',()=>lbGo(1));
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+document.addEventListener('keydown',e=>{
+ if(lb.classList.contains('open')){if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1);return}
+ if(glass.classList.contains('open')){if(e.key==='Escape')close();return}
+ if(e.target.closest&&e.target.closest('.stage')){if(e.key==='ArrowLeft')nudge(1);if(e.key==='ArrowRight')nudge(-1)}});
+const fromHash=()=>{const h=location.hash.slice(1);if(CASES[h]){openCase(h,false);return}const m={resume:'xp',contact:'hello'};if(m[h]){open(S.findIndex(s=>s.id==='about'),false);goSec(m[h]);return}const i=S.findIndex(s=>s.id===h);if(i>=0)open(i,false)};
+window.addEventListener('hashchange',fromHash);fromHash();
+// animated title
+const word=document.getElementById('word'),TXT='portfolio';
+const letters=()=>[...TXT].map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('');
+word.innerHTML=`<span class="base" aria-hidden="true">${letters()}</span><span class="box" id="box"></span><span class="on" aria-hidden="true">${letters()}</span>`;
+const box=document.getElementById('box'),on=word.querySelector('.on'),chs=word.querySelectorAll('.base .ch');
+const SEG=[[4,8],[0,3]];
+const span=([a,b])=>{const f=parseFloat(getComputedStyle(word).fontSize),pad=f*.035;return{l:chs[a].offsetLeft-pad,r:chs[b].offsetLeft+chs[b].offsetWidth+pad}};
+let cur={l:0,r:0},seg=0;
+const paint=()=>{const W=word.clientWidth;box.style.left=cur.l+'px';box.style.width=Math.max(0,cur.r-cur.l)+'px';on.style.clipPath=`inset(0 ${Math.max(0,W-cur.r)}px 0 ${Math.max(0,cur.l)}px)`};
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const tween=(to,ms)=>new Promise(res=>{const from={...cur},t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/ms),e=ease(k);cur={l:from.l+(to.l-from.l)*e,r:from.r+(to.r-from.r)*e};paint();k<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{await document.fonts.ready}catch(e){}
+ const s0=span(SEG[0]);if(reduce){cur=s0;paint();return}
+ cur={l:s0.l,r:s0.l};paint();await wait(850);await tween(s0,750);
+ for(;;){await wait(2600);seg=1-seg;const t=span(SEG[seg]);await tween({l:Math.min(cur.l,t.l),r:Math.max(cur.r,t.r)},450);await tween(t,450)}})();
+const wordRO=new ResizeObserver(()=>{if(reduce||cur.r>cur.l+1){cur=span(SEG[seg]);paint()}});wordRO.observe(word);
+// clock
+const p2=n=>String(n).padStart(2,'0');
+const tick=()=>{const d=new Date();document.getElementById('hh').textContent=p2(d.getHours());document.getElementById('mm').textContent=p2(d.getMinutes());document.getElementById('date').textContent=`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`};
+tick();setInterval(tick,10000);
+// paper grain
+try{const c=document.createElement('canvas');c.width=c.height=140;const x=c.getContext('2d'),im=x.createImageData(140,140);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=Math.random()*46}x.putImageData(im,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}catch(e){}
+}
+</script>
+</body>
+</html>
