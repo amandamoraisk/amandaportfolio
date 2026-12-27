@@ -9,7 +9,7 @@
 <link rel="icon" href="img/am-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Raleway:wght@400;500;600&family=Archivo:wght@800;900&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Raleway:wght@400;500;600&family=Archivo:wght@800;900&family=Inter+Tight:ital,wght@0,500;0,600;0,800;1,800&family=Inter:wght@400;500;600&family=Cinzel:wght@500;600&family=Bagel+Fat+One&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a designer's showreel, Swiss and confident
    IDEA a dictionary-entry poster on grey stock, then a turning fan of section cards like a printed card deck
@@ -326,6 +326,16 @@ footer a{color:var(--ink)}
 @media(max-width:700px){.ghead h2{font-size:clamp(18px,6vw,40px)}.ghead>div{padding:0 56px}}
 @media(prefers-reduced-motion:reduce){.tw .ch{animation:none;transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero::before,.blink{animation:none}.word .ch{animation:none;transform:none;opacity:1}html{scroll-behavior:auto}.glass,.gin,.card,.mason img{transition:none}}
+.ctile.b{background:#1D1A17}.ctile.b h4{font:400 clamp(20px,2.2vw,28px)/1.1 'Bagel Fat One',sans-serif;letter-spacing:0}.ctile.b p{color:#FFF7ED}.ctile.b .go{background:#FB923C;color:#1D1A17}
+.bw{display:block;font:400 clamp(52px,6vw,84px)/.95 'Bagel Fat One',sans-serif;letter-spacing:-.02em;color:#FB923C}.bw.big{font-size:clamp(84px,13vw,180px);color:#C2410C}
+.bl{font:400 clamp(22px,2.6vw,34px)/1 'Bagel Fat One',sans-serif;color:#C2410C;margin-top:10px}
+.hw{font:400 clamp(40px,5vw,68px)/1.02 'Caveat Brush',cursive;margin-bottom:18px;text-wrap:balance}
+.bc .bcr{background:#FFF7ED;color:#1D1A17}.bc .bch{background:#1D1A17;color:#FFF7ED}.bc .bor{background:#FB923C;color:#1D1A17}.bc .bbr{background:#C2410C;color:#FFF7ED}
+.bc .k{color:#C2410C}.bc .bch .k{color:#FB923C}.bc .bor .k{color:#1D1A17}.bc .bbr .k,.bc .bbr .bw{color:#FFF7ED}
+.bc h3,.bc .pal b{font-family:'Bagel Fat One',sans-serif;font-weight:400;letter-spacing:-.01em}.bc .pal b{font-size:20px}.bc .intro dt{color:#75695e}
+.bposts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.bposts img{grid-column:span 2}.bposts img:nth-child(n+4){grid-column:span 3}
+.bsign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.bsign .mod{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){.bsign{grid-template-columns:minmax(0,1fr)}.bc .pal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bposts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bposts img,.bposts img:nth-child(n+4){grid-column:span 1}.bposts img:first-child{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -382,7 +392,7 @@ const S=[
  {id:'key-visual',t:'Key Visual',k:'Work',cover:'new-cover.jpg',groups:[
    {h:'Black Friday GT on TV',n:'Campaign aired on TV Serra Dourada · Jornal do Meio-Dia',cls:'tv',items:[['tv-black-gt.mp4','Black GT Autopeças on TV Serra Dourada']]},
    {h:'GT Autopeças key visuals',n:'Campaigns 2026 · 1920×1080',cls:'wide',items:[['new-01.jpg','Black Friday key visual, GT Autopeças'],['new-02.jpg','Key visual “Peças para qualquer veículo”, GT Autopeças'],['new-03.jpg','Campaign “Eu compro na GT Autopeças”'],['kv-ferias.jpg','Holiday key visual: “É na GT, uai.”'],['kv-entrega-rapida.jpg','Fast delivery key visual: “Eu escolho a GT”'],['kv-nova-loja-anapolis.jpg','New store in Anápolis key visual'],['kv-copa.jpg','World Cup key visual'],['kv-jeito-gt.jpg','Key visual “O jeito GT de atender”']]}]},
- {id:'branding',t:'Branding',k:'Logos and mockups',cover:'uaha-card.jpg',cases:['josefirmino','uaha','engrenagem','huayi'],groups:[]},
+ {id:'branding',t:'Branding',k:'Logos and mockups',cover:'uaha-card.jpg',cases:['brasa','josefirmino','uaha','engrenagem','huayi'],groups:[]},
  {id:'social',t:'Social media graphics',k:'Work',cover:'snow-post-3.jpg',groups:[
    {h:'Snowball Agency',n:'YouTube growth agency · carousel posts 1080×1350 and pitch deck',cls:'five',items:[['snow-post-1.jpg','Bryan Johnson: from $800M exit to the $1 trillion health industry'],['snow-post-2.jpg','Health Tech Revolution'],['snow-post-3.jpg','Content-First Movement'],['snow-post-4.jpg','The most successful organizations are content-first'],['snow-post-5.jpg','Transform your business with YouTube']]},
    {h:'Snowball pitch deck',n:'Presentation slides · 16:9',cls:'two',items:[['snow-slide-1.jpg','Deck cover'],['snow-slide-2.jpg','Current state and goals'],['snow-slide-3.jpg','Why AI training'],['snow-slide-4.jpg','Strict recruitment process'],['snow-slide-5.jpg','What we did: case study'],['snow-slide-6.jpg','Thank you slide']]},
@@ -523,6 +533,28 @@ html:()=>`<div class="case jc">
 <div class="cgrid"><img src="img/jf-13.jpg" alt="Debossed logo on black card" loading="lazy"><img src="img/jf-14.jpg" alt="Burgundy business card on stone" loading="lazy"></div>
 <div class="cgrid"><img src="img/jf-16.jpg" alt="Burgundy mug with gold logo" loading="lazy"><img src="img/jf-17.jpg" alt="Reception wall signage" loading="lazy"></div>
 <div class="credit"><span>Visual identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
+</div>`};
+const BP=[['Brasa','C2410C','194 65 12','#FFF7ED'],['Laranja','FB923C','251 146 60','#1D1A17'],['Carvão','1D1A17','29 26 23','#FFF7ED'],['Creme','FFF7ED','255 247 237','#1D1A17']];
+CASES.brasa={t:'brasa',k:'Branding · Coffee shop identity 2026',
+tile:()=>`<button class="ctile b" type="button" data-case="brasa" aria-label="Open the brasa coffee shop identity case"><img src="img/brasa-cover.jpg" alt=""><span class="ci"><span><span class="bw">brasa</span><h4>café de bairro</h4><p>Self-initiated brand · logo, mascot, illustration, social media and packaging · 2026</p></span><span class="go">View case →</span></span></button>`,
+html:()=>`<div class="case bc">
+<img src="img/brasa-cover.jpg" alt="brasa logo in cream on burnt orange: a coffee cup with a flame, running with a bag of coffee">
+<div class="mod bcr intro"><div><div class="bw big">brasa</div><div class="bl">café de bairro</div></div><div><p>There is the coffee you drink in a hurry, and there is the corner shop that already knows your order. brasa (Portuguese for “ember”) is the second one, and the whole identity starts there.</p><dl><dt>Project</dt><dd>Self-initiated, fictional brand</dd><dt>Year</dt><dd>2026</dd><dt>Scope</dt><dd>Logo system, mascot, illustration, colour, typography, social media, cups and signage</dd><dt>Design</dt><dd>Amanda Morais</dd></dl></div></div>
+<div class="mod bch"><p class="k">01 · Logo system</p><h3>A cup that catches fire and runs to deliver.</h3><p>The solid silhouette carries the same weight as the rounded letters and always appears in a single colour. Seven versions cover everything from the shop front to a small sticker.</p></div>
+<img src="img/brasa-logos.jpg" alt="Logo versions: horizontal, icon, round seal, label, stacked and horizontal with icon" loading="lazy">
+<div class="mod bor"><p class="k">02 · Mascot</p><h3>One cup, many moods.</h3><p>Drawn with a thick, slightly shaky ink line and a flame in place of steam. She delivers, naps, falls in love, gets angry on Mondays and wears sunglasses when the coffee is cold.</p></div>
+<img src="img/brasa-moods.jpg" alt="Eight mascot poses: delivering, cold brew, jumping, reading, sleeping, in love, angry and holding a price sign" loading="lazy">
+<div class="mod bcr"><p class="k">03 · Colour palette</p><h3>Four warm colours, straight from the roaster.</h3><p>Burnt orange leads, light orange lifts, charcoal and cream keep everything readable.</p>
+<div class="pal" style="grid-template-columns:repeat(4,minmax(0,1fr))">${BP.map(([n,h,rgb,ink])=>`<div style="background:#${h};color:${ink}"><b>${n.toLowerCase()}</b><span>HEX ${h}<small>RGB ${rgb}</small></span></div>`).join('')}</div></div>
+<div class="typo"><div class="mod bbr"><p class="k">04 · Typography</p><div class="bw big">torra</div><p style="margin-top:14px"><b>Bagel Fat One</b> · name, headlines, prices and opening hours.</p></div>
+<div class="mod bcr"><p class="k">Secondary</p><div class="hw">feito à mão</div><p style="margin-top:14px"><b>Caveat Brush</b> · notes and short messages. <b>Inter</b> takes addresses, dates and reading text.</p></div></div>
+<img src="img/brasa-drawings.jpg" alt="Hand-drawn moka pot, kettle, coffee roaster and stack of cups" loading="lazy">
+<div class="mod bch"><p class="k">05 · Social media</p><h3>In every post, the text plays a different part.</h3><p>A giant vertical word, a timetable, a before and after, an order slip, a handwritten headline. The feed changes shape and still looks like brasa.</p></div>
+<div class="bposts"><img src="img/brasa-post-1.jpg" alt="Post: gelou, 16-hour cold brew" loading="lazy"><img src="img/brasa-post-2.jpg" alt="Post: café na praça, open brewing class" loading="lazy"><img src="img/brasa-post-3.jpg" alt="Post: 6h50 and 7h10, before and after coffee" loading="lazy"><img src="img/brasa-post-4.jpg" alt="Post: order slip, two filter coffees, one cheese bread, no rush" loading="lazy"><img src="img/brasa-post-5.jpg" alt="Post: abre às sete, open at seven" loading="lazy"></div>
+<div class="mod bbr"><p class="k">06 · Applications</p><h3>Over the counter and out on the street.</h3></div>
+<img src="img/brasa-cups.jpg" alt="Three takeaway cups with the brasa logo, mascot and the line quente feito brasa" loading="lazy">
+<div class="bsign"><img src="img/brasa-sign.jpg" alt="Round hanging sign with the brasa logo" loading="lazy"><div class="mod bor"><div class="hw">essa torra tem cara de domingo</div><p>The voice is warm, curious and direct, like a chat across the counter. “This roast feels like a Sunday.”</p></div></div>
+<div class="credit"><span>Self-initiated identity by Amanda Morais · 2026</span><button class="back" type="button" data-backcase>← Back to Branding</button></div>
 </div>`};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=s=>s.groups?s.groups.reduce((a,g)=>a+g.items.length,0):0;
